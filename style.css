@@ -330,3 +330,6 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){.logo svg,.hero h1,.hero small,.hero p,.hero .actions,.location .garage,.ticker div,.reel .dot{animation:none}.hero h1{transform:skew(-5deg)}.ticker{white-space:normal}.ticker div{flex-wrap:wrap}.crew a,.follow a,.reel img{transition:none}}
 @media(prefers-reduced-motion:reduce){.ticker .dup{display:none}}
 .ticker i{display:contents;font-style:normal}
+/* Keep the phone swipe row from widening the page, and clear the views tag once a video plays */
+#watch{overflow-x:clip}
+.reel.playing .tag,.reel.playing .dot{display:none}
