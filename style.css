@@ -223,3 +223,17 @@ html{scroll-behavior:auto}
 @media(max-width:980px){.photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:740px){.ig{padding:28px 0;margin:28px 0}.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hl{gap:12px}.hl a{width:76px}.hl img,.hl-ph{width:66px;height:66px}}
 @media(prefers-reduced-motion:reduce){.photos img,.hl img,.hl-ph{transition:none}}
+/* Gear and partners page */
+.gear section{padding:0;border:0;background:none}
+.gear section:nth-child(odd){background:none}
+.gear h2{scroll-margin-top:20px}
+.gearlist,.spots{list-style:none;margin:18px 0 8px;padding:0}
+.gearlist li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 22px;padding:14px 0;border-bottom:1px solid var(--line)}
+.gearlist b{font:700 20px/1.2 var(--cond);text-transform:uppercase;letter-spacing:.5px}
+.gearlist span{color:#c3cbd6}
+.gearlist.planned b{color:var(--blue)}
+.spots{display:flex;flex-wrap:wrap;gap:10px}
+.spots li{font:700 16px/1 var(--cond);text-transform:uppercase;letter-spacing:1px;border:1px solid var(--line);border-radius:999px;padding:10px 14px}
+.gear .actions{margin:26px 0 10px}
+.gear .back{margin-top:44px}
+@media(max-width:740px){.gearlist li{grid-template-columns:1fr}}
