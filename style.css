@@ -282,6 +282,7 @@ html{scroll-behavior:auto}
 .reel figcaption{font:700 22px/1.15 var(--cond);margin-top:12px}
 .reel figcaption a,.reel figcaption span{display:block;font:14px Arial;color:#aeb8c6;margin-top:6px}
 .reel figcaption a{color:var(--blue)}
+.swipe{display:none;font:700 15px var(--cond);letter-spacing:2px;text-transform:uppercase;color:#8d97a5;margin-top:6px}
 .follow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
 .follow a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:12px;background:#151a22;border:1px solid #ffffff1a;text-decoration:none;color:#fff;transition:transform .2s,border-color .2s,background .2s}
 .follow a:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--blue);background:#182233}
@@ -322,9 +323,10 @@ html{scroll-behavior:auto}
 .idea output.bad{color:#ffb4a8}
 .idea.sent .btn svg{animation:zap 1s 1}
 .fine{font-size:15px;color:#9ba5b2}
-@media(max-width:980px){.reels{grid-template-columns:1fr 1fr}.reels .reel:first-child{grid-column:1/-1;max-width:420px}.crew{gap:16px}}
+@media(max-width:980px){.reels{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.crew{gap:16px}}
 @media(max-width:740px){.follow{grid-template-columns:1fr}.crew{grid-template-columns:1fr}.crew li a{transform:none!important}.idea .two{grid-template-columns:1fr}.ticker div{font-size:18px;padding:11px 0}.reel .dot{width:62px;height:62px;margin:-31px 0 0 -31px}.idea{padding:18px}}
-@media(max-width:430px){.reels{grid-template-columns:1fr 1fr;gap:10px}.reel figcaption{font-size:18px}.reel .tag{font-size:12px;padding:6px 8px}.reel .tag b{font-size:16px}}
+@media(max-width:740px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:-7%;padding:4px 7% 14px 2px;scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.reel{flex:0 0 68%;scroll-snap-align:start}.reel figcaption{font-size:19px}.swipe{display:block}}
+@media(max-width:430px){.reel{flex-basis:74%}.reel .tag{font-size:12px;padding:6px 8px}.reel .tag b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.logo svg,.hero h1,.hero small,.hero p,.hero .actions,.location .garage,.ticker div,.reel .dot{animation:none}.hero h1{transform:skew(-5deg)}.ticker{white-space:normal}.ticker div{flex-wrap:wrap}.crew a,.follow a,.reel img{transition:none}}
 @media(prefers-reduced-motion:reduce){.ticker .dup{display:none}}
 .ticker i{display:contents;font-style:normal}
