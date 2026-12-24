@@ -333,3 +333,60 @@ html{scroll-behavior:auto}
 /* Keep the phone swipe row from widening the page, and clear the views tag once a video plays */
 #watch{overflow-x:clip}
 .reel.playing .tag,.reel.playing .dot{display:none}
+
+/* ===== The way in: Kody vs. the Skyline (Dec 24, 2026) ===== */
+html.locked{overflow:hidden}
+html.locked body:before{content:"";position:fixed;inset:0;z-index:90;background:#04102b}
+#gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:#04102b;color:#fff;height:100vh;height:100dvh;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#gate.g-bye{animation:lift .62s cubic-bezier(.7,0,.3,1) forwards;pointer-events:none}
+@keyframes lift{to{transform:translateY(-102%)}}
+.g-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:pointer;outline:0}
+.g-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.g-hud{position:absolute;top:14px;left:0;right:0;display:grid;justify-items:center;gap:8px;pointer-events:none}
+.g-hud b{font:400 44px/1 Anton,Impact,sans-serif;text-shadow:0 2px 0 #030912,0 0 14px #030912}
+.g-hud i{font-style:normal;font-size:24px;color:#a9d6ff}
+.g-seg{display:flex;gap:3px;width:min(300px,60vw)}
+.g-seg span{height:8px;flex:1;background:#030912b0;box-shadow:inset 0 0 0 1px #ffffff40;transform:skew(-12deg)}
+.g-seg .on{background:#55abff;box-shadow:0 0 8px #55abff}
+.is-ready .g-hud{display:none}
+.g-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);text-align:center;display:grid;justify-items:center;gap:14px;pointer-events:none}
+.is-ready .g-panel{top:auto;bottom:11%;transform:translateX(-50%)}
+.is-ready .g-panel h1{position:static}
+.g-panel h1,.g-panel h2{margin:0;font:400 clamp(50px,13vw,104px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;transform:skew(-5deg);text-shadow:0 4px 0 #030912,0 0 26px #030912}
+.g-panel h2{font-size:clamp(56px,13vw,96px)}
+.g-panel h1 em{color:#8cc9ff}
+.g-panel p{margin:0;font-size:20px;line-height:1.35;color:#fff;max-width:26em;text-shadow:0 1px 3px #030912,0 0 12px #030912}
+.g-panel .g-key{font-size:16px;color:#d5e9ff}
+.g-panel .btn{pointer-events:none;min-height:58px;padding:0 32px;font-size:23px}
+.is-dead .g-panel,.is-win .g-panel{animation:pop .28s cubic-bezier(.2,1.3,.5,1)}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-42%)}}
+.is-dead .g-panel,.is-win .g-panel{background:#030a18e0;border:1px solid #55abff80;border-radius:14px;padding:28px 20px 26px;width:min(420px,88vw)}
+.g-tools{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:8px}
+.g-tools button{font:700 15px/1 var(--cond);letter-spacing:.6px;text-transform:uppercase;color:#fff;background:#030912b8;border:1px solid #ffffff59;border-radius:5px;min-height:44px;padding:0 12px;cursor:pointer}
+.g-tools button:hover{border-color:var(--blue);color:#a9d6ff}
+.g-help{margin:0;max-width:none;padding:10px 14px 12px;background:#030507;border-top:1px solid #ffffff24;text-align:center;font-size:14px;line-height:1.55;color:#c3cbd6}
+.g-help a{color:#a9d6ff;padding:5px 1px;white-space:nowrap}
+@media(max-width:560px){.g-hud{justify-items:start;left:14px;top:12px}.g-hud b{font-size:36px}.g-seg{width:44vw}.g-panel p{font-size:18px}}
+@media(max-height:480px){.g-panel{gap:7px}.g-panel h1,.g-panel h2{font-size:38px}.g-panel h1 br{display:none}.g-panel p{font-size:15px}.is-ready .g-panel{bottom:4%}.g-key{display:none}.g-panel .btn{min-height:44px;font-size:18px}.is-dead .g-panel,.is-win .g-panel{padding:12px}.g-help{padding:4px 10px;font-size:13px}.g-hud b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){#gate.g-bye{display:none}}
+/* Getting out */
+#out .grid{align-items:center}
+.climb{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.climb li{display:grid;grid-template-columns:9.4em minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.climb li:last-child{border:0}
+.climb b{font:400 34px/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#7f8da0}
+.climb li:nth-child(n+3) b{color:var(--blue)}
+.climb span{font-size:19px;color:#e6edf6;line-height:1.45}
+.again{font:inherit;color:#c3cbd6;background:none;border:0;padding:0;cursor:pointer}
+.again:hover{color:var(--blue)}
+@media(max-width:560px){.climb li{grid-template-columns:1fr;gap:8px;padding:18px 0}}
+/* First photo runs across two spots so the grid ends even */
+.photos .wide{grid-column:span 2}
+.photos .wide a{aspect-ratio:auto;height:100%}
+.photos .wide img{position:absolute;inset:0}
+@media(max-width:740px){.photos .wide a{aspect-ratio:8/5;height:auto}}
+/* small support section at the bottom */
+footer .chipin{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin:0 0 40px;padding:22px 26px;border:1px solid #55abff59;border-radius:8px;background:#55abff14}
+footer .chipin p{margin:0;font-size:21px;line-height:1.4;color:#fff}
+footer .chipin .btn{flex:none}footer .chipin .btn:hover{color:#fff}
+@media(max-width:740px){footer .chipin{flex-direction:column;align-items:stretch;padding:20px;margin-bottom:32px}}
