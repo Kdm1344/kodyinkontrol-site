@@ -397,7 +397,7 @@ h2{font-size:clamp(38px,3.7vw,66px);margin-left:.08em}
 .brand em{margin:0 .055em 0 .03em}
 @media(min-width:741px){.hero .wrap{min-height:calc(37.9vw + 235px)}.hero .location{top:calc(15.9vw + 85px);bottom:auto;transform:none}.location:before{z-index:-1;font-size:28vw}}
 @media(min-width:741px) and (max-width:980px){.hero .wrap{min-height:calc(37.9vw + 290px)}}
-@media(min-width:741px) and (max-width:1180px){.hero p{max-width:43vw}}
+@media(min-width:741px) and (max-width:1180px){.hero .wrap p{max-width:43vw}}
 @media(min-width:1500px){.hero .wrap{min-height:800px}.hero .location{top:335px}.location:before{font-size:430px}}
 .cap:not(.go) .w{opacity:0}
 .cap.go .w,.g-panel .w{animation:say .3s linear calc(var(--i)*.3s) both}
@@ -500,6 +500,9 @@ progress::-webkit-progress-value{background:linear-gradient(90deg,#0f8274,#30c49
 @media(max-width:345px){.logo{font-size:13.5px}header .btn.support{font-size:14.5px;padding:0 7px 2px}header .wrap{gap:7px}}
 @media(max-height:480px){.g-panel h1,.g-panel h2,.is-dead .g-panel h2,.is-win .g-panel h2{font-size:34px}.g-panel p{font-size:17px}.g-help{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.cap.go .w,.g-panel .w{animation:none}.hero h1{transform:none}}
+/* story box */
+#storyform textarea{min-height:190px}.idea .after{border-top:2px dashed #30c49860;padding-top:16px;font-size:18px;line-height:1.5}.idea .after b{color:var(--teal);font-weight:400;font-size:21px}.idea .after ul{margin:8px 0 0;padding-left:20px}.idea .after li{margin:5px 0}
+.hero p.drive{color:#86ecdc;margin-top:-6px}
 /* small support section at the bottom */
 footer .chipin{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin:0 0 40px;padding:22px 26px;border:1px solid #30c49859;border-radius:8px;background:#30c49814}
 footer .chipin p{margin:0;font-size:21px;line-height:1.4;color:#fff}
