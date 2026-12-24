@@ -16,6 +16,35 @@
     draw();
   }
 
+  // Titles arrive a word at a time: the newest word is teal, then turns black when the next one lands
+  var titles = function(root){
+    root.querySelectorAll('.hero h1,.inside h1,h2').forEach(function(el){
+      if (el.closest('#gate') || el.classList.contains('cap')) return;
+      var texts = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, i = 0, last;
+      while ((n = walk.nextNode())) texts.push(n);
+      texts.forEach(function(t){
+        var box = document.createDocumentFragment();
+        t.data.split(/(\s+)/).forEach(function(part){
+          if (!part.trim()) { if (part) box.appendChild(document.createTextNode(part)); return; }
+          last = document.createElement('span'); last.className = 'w'; last.style.setProperty('--i', i++); last.textContent = part; box.appendChild(last);
+        });
+        t.replaceWith(box);
+      });
+      if (last) last.classList.add('last');
+      el.classList.remove('reveal'); el.classList.add('cap');
+      if (calm || !('IntersectionObserver' in window)) { el.classList.add('go'); return; }
+      see.observe(el);
+    });
+  };
+  var html = document.documentElement;
+  var see = !calm && 'IntersectionObserver' in window && new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { see.unobserve(e.target); play(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.2});
+  // While the game is up, wait, so the first title plays when the site opens and not behind the game
+  var waiting = [], play = function(el){ if (html.classList.contains('locked')) waiting.push(el); else el.classList.add('go'); };
+  if ('MutationObserver' in window) new MutationObserver(function(){ if (!html.classList.contains('locked')) { waiting.forEach(function(el){ el.classList.add('go'); }); waiting = []; } }).observe(html, {attributes:true, attributeFilter:['class']});
+  titles(document); window.kikTitles = titles;
+
   // Reveal on scroll
   var items = document.querySelectorAll('.reveal');
   if (!calm && 'IntersectionObserver' in window) {
