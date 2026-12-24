@@ -392,6 +392,13 @@ h1 em,h2 em,.hero h1 em,.g-panel h1 em,.cap.go .last,.g-panel .last{color:var(--
 h1,h2{line-height:1.2;font-size:clamp(60px,7.6vw,128px);text-wrap:balance}
 .hero h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;mask-image:none;-webkit-mask-image:none;animation:none;line-height:1.13;font-size:clamp(72px,9.4vw,158px);margin-left:.08em}
 h2{font-size:clamp(38px,3.7vw,66px);margin-left:.08em}
+/* the name is one word, on one line, at every width */
+.hero h1.brand{white-space:nowrap;font-size:min(9.9vw,160px);width:fit-content}
+.brand em{margin:0 .055em 0 .03em}
+@media(min-width:741px){.hero .wrap{min-height:calc(37.9vw + 235px)}.hero .location{top:calc(15.9vw + 85px);bottom:auto;transform:none}.location:before{z-index:-1;font-size:28vw}}
+@media(min-width:741px) and (max-width:980px){.hero .wrap{min-height:calc(37.9vw + 290px)}}
+@media(min-width:741px) and (max-width:1180px){.hero p{max-width:43vw}}
+@media(min-width:1500px){.hero .wrap{min-height:800px}.hero .location{top:335px}.location:before{font-size:430px}}
 .cap:not(.go) .w{opacity:0}
 .cap.go .w,.g-panel .w{animation:say .3s linear calc(var(--i)*.3s) both}
 .cap.go .last,.cap.go em .w,.g-panel em .w,.g-panel .last{animation-name:say-last}
@@ -423,7 +430,7 @@ aside{font-size:19px;line-height:1.6;color:#e3f1ee}.fine,.note,.viewer p{font-si
 .garage strong{font-size:17px;color:#0b5750}
 .location span{font-size:21px}
 .logo{font:400 24px/1 var(--drip);letter-spacing:.03em;transform:none;text-transform:uppercase}
-.logo i{font-size:1em}
+.logo{gap:0}.logo i{font-size:1em;font-style:normal;margin:0 .03em 0 .01em}
 .climb b,.crew h3,.follow b{letter-spacing:.03em}
 .climb b{font-size:31px}
 /* cut and pasted: label tape, ripped edges, hard shadows, halftone */
@@ -487,7 +494,7 @@ progress::-webkit-progress-value{background:linear-gradient(90deg,#0f8274,#30c49
 .g-seg span{transform:none}
 @media(max-width:1180px){nav{gap:18px}}
 @media(max-width:980px){nav.open a{font-size:25px}.hero .btn{font-size:21px}}
-@media(max-width:740px){.logo{font-size:18px}header .btn.support{font-size:17px;padding:0 9px 2px;min-height:40px}.gear .btn{font-size:18px;padding:0 14px 2px}.hero h1{font-size:clamp(54px,16.4vw,96px);margin-left:.08em}h1{font-size:clamp(44px,13vw,80px)}h2{font-size:clamp(33px,9.6vw,50px)}h3{font-size:29px}.btn,.hero .btn{font-size:21px;min-height:54px}.hero p{font-size:20px}.climb b{font-size:29px}small{font-size:19px}.legend,.idea .count,.idea .opt,.fine,.note,footer .actions{font-size:17px}.g-panel p{font-size:21px}.reel .tag{font-size:17px}.reel .tag b{font-size:18px}.ticker div{font-size:21px}.crew{gap:34px}.location span{font-size:16px}.location strong,.garage strong{font-size:14px}.location .garage:before{width:80px;margin-left:-40px;height:24px}}
+@media(max-width:740px){.logo{font-size:18px}header .btn.support{font-size:17px;padding:0 9px 2px;min-height:40px}.gear .btn{font-size:18px;padding:0 14px 2px}.hero h1.brand{font-size:10.1vw}h1{font-size:clamp(44px,13vw,80px)}h2{font-size:clamp(33px,9.6vw,50px)}h3{font-size:29px}.btn,.hero .btn{font-size:21px;min-height:54px}.hero p{font-size:20px}.climb b{font-size:29px}small{font-size:19px}.legend,.idea .count,.idea .opt,.fine,.note,footer .actions{font-size:17px}.g-panel p{font-size:21px}.reel .tag{font-size:17px}.reel .tag b{font-size:18px}.ticker div{font-size:21px}.crew{gap:34px}.location span{font-size:16px}.location strong,.garage strong{font-size:14px}.location .garage:before{width:80px;margin-left:-40px;height:24px}}
 @media(max-width:430px){.follow a{padding:16px 13px;gap:11px}.follow i{font-size:17px;white-space:nowrap}}
 @media(max-width:385px){.logo{font-size:16px}header .btn.support{font-size:16px;padding:0 8px 2px}}
 @media(max-width:345px){.logo{font-size:13.5px}header .btn.support{font-size:14.5px;padding:0 7px 2px}header .wrap{gap:7px}}

@@ -30,7 +30,7 @@
         });
         t.replaceWith(box);
       });
-      if (last) last.classList.add('last');
+      if (last && !el.querySelector('em')) last.classList.add('last');
       el.classList.remove('reveal'); el.classList.add('cap');
       if (calm || !('IntersectionObserver' in window)) { el.classList.add('go'); return; }
       see.observe(el);
