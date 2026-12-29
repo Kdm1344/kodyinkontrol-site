@@ -501,3 +501,6 @@ progress::-webkit-progress-value{background:linear-gradient(90deg,#0f8274,#30c49
 /* story box */
 #storyform textarea{min-height:190px}.idea .after{border-top:2px dashed #30c49860;padding-top:16px;font-size:18px;line-height:1.5}.idea .after b{color:var(--teal);font-weight:400;font-size:21px}.idea .after ul{margin:8px 0 0;padding-left:20px}.idea .after li{margin:5px 0}
 .hero p.drive{color:#86ecdc;margin-top:-6px}
+
+/* keeps the banner wider than the screen on big monitors, so the loop never shows a gap */
+@media(min-width:1650px){.ticker div{font-size:1.6vw}}
