@@ -91,45 +91,6 @@
     });
   });
 
-  // Story box: people who lost someone to suicide. Private, and kept apart from the ideas.
-  var sf = document.getElementById('storyform');
-  if (sf) {
-    var story = sf.querySelector('#story'), sname = sf.querySelector('#sname'), scontact = sf.querySelector('#scontact'), scount = sf.querySelector('.count'), sout = sf.querySelector('output'), ssend = sf.querySelector('button[type=submit]');
-    var supd = function(){ scount.textContent = story.value.length + ' / 5000'; };
-    story.addEventListener('input', supd); supd();
-    var smsgs = {
-      ok: 'Thank you for telling me about them. It’s with me now, and none of it gets used unless you say yes.',
-      need_name: 'What should I call you? A first name is fine.',
-      need_contact: 'Add an email or a handle so I can reach you.',
-      too_short: 'Tell me a little more about them when you’re ready.',
-      too_long: 'That’s more than this box can hold. Can you keep it under 5,000 characters?',
-      too_many_links: 'Please send it with one link at most.',
-      slow_down: 'I can’t take this in right now. Please try again in a little while.'
-    };
-    var sbad = function(k, el){ sout.textContent = smsgs[k]; sout.className = 'bad'; if (el) el.focus(); };
-    sf.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var text = story.value.trim(), who = sname.value.trim(), how = scontact.value.trim();
-      if (!who) return sbad('need_name', sname);
-      if (how.length < 3) return sbad('need_contact', scontact);
-      if (text.length < 20) return sbad('too_short', story);
-      ssend.disabled = true; sout.className = ''; sout.textContent = 'Sending…';
-      var key = 'sb_publishable_erkj6BYnQ8ZPzB7g413mbw_WmkF9aw2';
-      fetch('https://husgkyoreuhllxfjrmlk.supabase.co/rest/v1/rpc/submit_story', {method:'POST', headers:{'apikey':key,'Authorization':'Bearer ' + key,'Content-Type':'application/json'}, body:JSON.stringify({p_story:text, p_name:who, p_contact:how, p_hp:sf.querySelector('#sweb').value || null})})
-        .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function(res){
-          if (res === 'ok') { sout.textContent = smsgs.ok; sout.className = 'good'; sf.reset(); supd(); }
-          else if (smsgs[res]) sbad(res);
-          else throw new Error(res);
-        })
-        .catch(function(){
-          sout.className = 'bad';
-          sout.innerHTML = 'That didn’t go through, and your words are still in the box. You can try again, or email me at <a href="mailto:kody@kodyinkontrol.com">kody@kodyinkontrol.com</a>.';
-        })
-        .then(function(){ ssend.disabled = false; });
-    });
-  }
-
   // Idea box
   var form = document.getElementById('ideaform');
   if (form) {
@@ -139,11 +100,11 @@
     var upd = function(){ count.textContent = idea.value.length + ' / 1000'; };
     idea.addEventListener('input', upd); upd();
     var msgs = {
-      ok: 'Got it. Your idea is on its way to me. Thank you!',
-      too_short: 'Add a little more so I know what you have in mind.',
+      ok: 'Got it. It’s on its way to me. Thank you!',
+      too_short: 'Add a little more so I know what you mean.',
       too_long: 'That one runs long. Can you keep it under 1,000 characters?',
       too_many_links: 'Please send it with one link at most.',
-      slow_down: 'Lots of ideas are coming in right now. Try again in a little while.'
+      slow_down: 'A lot of messages are coming in right now. Try again in a little while.'
     };
     form.addEventListener('submit', function(ev){
       ev.preventDefault();
